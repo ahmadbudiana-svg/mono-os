@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>MonoOs Car WebOS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #090c12;
+      color: #f8fafc;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    /* Boot Screen MonoOs */
+    #boot-screen {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #000000;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease;
+    }
+    #boot-screen.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .boot-gears {
+      position: relative;
+      width: 170px;
+      height: 150px;
+      margin-bottom: 14px;
+    }
+    .gear { position: absolute; fill: #ffffff; }
+    .gear-1 {
+      width: 88px; height: 88px;
+      top: 0; right: 12px;
+      animation: spinCW 3s linear infinite;
+    }
+    .gear-2 {
+      width: 78px; height: 78px;
+      bottom: 4px; left: 14px;
+      animation: spinCCW 3s linear infinite;
+    }
+    .boot-title {
+      font-family: Arial, sans-serif;
+      font-size: 38px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #ffffff;
+      opacity: 0;
+      animation: fadeInText 0.8s ease 0.9s forwards;
+    }
+    .boot-skip {
+      position: absolute;
+      bottom: 18px;
+      font-size: 11px;
+      color: #64748b;
+    }
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes fadeInText { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Layout Utama */
+    .wrapper { display: flex; width: 100%; height: 100%; }
+
+    /* Sidebar Kiri */
+    .sidebar {
+      width: 78px;
+      background: #141923;
+      border: 1px solid #232c3d;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 4px;
+      margin-right: 10px;
+    }
+    .clock-time { font-size: 18px; font-weight: bold; text-align: center; }
+    .clock-date { font-size: 11px; color: #94a3b8; text-align: center; margin-top: 2px; }
+
+    .dock-btn {
+      width: 50px; height: 50px;
+      border-radius: 12px;
+      background: #1f2737;
+      border: 1px solid #232c3d;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; color: #fff; text-decoration: none;
+      margin-top: 8px; cursor: pointer;
+    }
+
+    /* Area Utama */
+    .main-area { flex: 1; display: flex; height: 100%; }
+    .left-col { width: 58%; display: flex; flex-direction: column; margin-right: 10px; }
+    .right-col { width: 42%; display: flex; flex-direction: column; }
+
+    .card {
+      background: #141923;
+      border: 1px solid #232c3d;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Telemetry Atas */
+    .telemetry-row { display: flex; height: 112px; margin-bottom: 10px; }
+    .speed-card {
+      width: 50%; margin-right: 10px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: #101622;
+    }
+    .speed-top { display: flex; align-items: center; }
+    .speed-val { font-size: 46px; font-weight: bold; color: #3b82f6; margin-right: 6px; line-height: 1; }
+    .speed-unit { font-size: 14px; color: #94a3b8; margin-top: 16px; }
+    .speed-warn { color: #ef4444 !important; }
+    .fuel-range-badge { font-size: 12px; color: #10b981; margin-top: 6px; font-weight: bold; }
+
+    .weather-card {
+      width: 50%;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px;
+    }
+    .weather-temp { font-size: 32px; font-weight: bold; }
+    .weather-desc { font-size: 12px; color: #94a3b8; }
+    .weather-icon { font-size: 34px; }
+
+    /* Kotak Google Maps Embed */
+    .map-card {
+      flex: 1; min-height: 220px;
+      display: flex; flex-direction: column;
+      background: #0f172a;
+    }
+    .route-search-bar {
+      display: flex; padding: 8px;
+      background: #141923;
+      border-bottom: 1px solid #232c3d;
+    }
+    .route-search-bar input {
+      flex: 1; background: #0d1118;
+      border: 1px solid #334155; border-radius: 8px;
+      padding: 8px 10px; color: #fff; font-size: 12px;
+      margin-right: 6px;
+    }
+    .route-search-bar button {
+      background: #3b82f6; color: #fff;
+      border: none; border-radius: 8px;
+      padding: 0 12px; font-size: 12px; font-weight: bold;
+      cursor: pointer;
+    }
+    .gmap-wrap { flex: 1; position: relative; width: 100%; }
+    #gmap-frame { width: 100%; height: 100%; border: 0; display: block; }
+    .map-off-msg { color: #94a3b8; font-size: 14px; text-align: center; padding: 20px; display: none; }
+    .gps-badge {
+      position: absolute; top: 8px; left: 8px; z-index: 10;
+      background: rgba(20, 25, 35, 0.92);
+      border: 1px solid #334155; padding: 4px 8px;
+      border-radius: 8px; font-size: 11px; color: #cbd5e1;
+    }
+    .map-overlay { position: absolute; bottom: 8px; right: 8px; z-index: 10; }
+    .pill-btn {
+      background: rgba(20, 25, 35, 0.92); color: #fff;
+      border: 1px solid #334155; padding: 7px 11px;
+      border-radius: 8px; font-size: 12px; font-weight: bold;
+      text-decoration: none; margin-left: 6px; cursor: pointer;
+    }
+
+    /* Panel Aplikasi Kanan */
+    .app-panel { flex: 1; padding: 10px; display: flex; flex-direction: column; margin-bottom: 10px; }
+    .panel-header { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+    .app-list { flex: 1; overflow-y: auto; }
+    .app-tile {
+      display: inline-block; width: 47%; margin: 1.5%;
+      background: #1a2130; border: 1px solid #232c3d; border-radius: 14px;
+      padding: 14px 6px; text-align: center; text-decoration: none;
+      color: #f8fafc; font-size: 13px; font-weight: bold; vertical-align: top;
+    }
+    .app-icon { display: block; font-size: 26px; margin-bottom: 6px; }
+
+    /* Tombol Bawah Kanan */
+    .log-buttons { display: flex; height: 58px; padding: 8px; }
+    .action-btn { flex: 1; border: none; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .btn-fuel { background: #f59e0b; color: #090c12; margin-right: 8px; }
+    .btn-service { background: #10b981; color: #090c12; }
+
+    /* Modal Form & Pop-up Peringatan */
+    .modal-backdrop {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.85); z-index: 2000;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #141923; border: 1px solid #334155; border-radius: 16px;
+      width: 100%; max-width: 460px; padding: 18px;
+      max-height: 92vh; overflow-y: auto;
+    }
+    .alert-modal { text-align: center; border: 2px solid #ef4444; }
+    .alert-modal.rest { border-color: #f59e0b; }
+    .alert-icon { font-size: 46px; margin-bottom: 10px; }
+    .alert-title { font-size: 20px; font-weight: bold; margin-bottom: 8px; }
+    .alert-msg { font-size: 15px; color: #cbd5e1; margin-bottom: 18px; }
+
+    .modal-header { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: bold; margin-bottom: 12px; }
+    .close-btn { background: #232c3d; color: #fff; border: none; width: 34px; height: 34px; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    .form-row { margin-bottom: 10px; }
+    label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    input, select { width: 100%; background: #0d1118; border: 1px solid #334155; border-radius: 8px; padding: 10px; color: #fff; font-size: 14px; }
+    .submit-btn { width: 100%; background: #3b82f6; color: #fff; border: none; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 4px; }
+    .history-list { max-height: 120px; overflow-y: auto; margin-top: 10px; }
+    .history-item { background: #0d1118; border: 1px solid #232c3d; border-radius: 8px; padding: 8px; font-size: 12px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+
+  <!-- Boot Screen MonoOs (Tap untuk skip) -->
+  <div id="boot-screen" onclick="hideBootScreen()">
+    <div class="boot-gears">
+      <svg class="gear gear-1" viewBox="0 0 24 24">
+        <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.31.6.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/>
+      </svg>
+      <svg class="gear gear
