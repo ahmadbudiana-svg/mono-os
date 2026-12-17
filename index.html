@@ -17,6 +17,17 @@
       padding: 10px;
     }
 
+    /* Overlay Night Dimmer (Mode Layar Malam) */
+    #night-dimmer {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.42);
+      z-index: 8000;
+      pointer-events: none;
+      display: none;
+    }
+    #night-dimmer.active { display: block; }
+
     /* Boot Screen MonoOs */
     #boot-screen {
       position: fixed;
@@ -48,23 +59,24 @@
 
     /* Sidebar Kiri */
     .sidebar {
-      width: 78px;
+      width: 74px;
       background: #141923;
       border: 1px solid #232c3d;
       border-radius: 16px;
       display: flex; flex-direction: column;
       align-items: center; justify-content: space-between;
-      padding: 14px 4px; margin-right: 10px;
+      padding: 12px 4px; margin-right: 10px;
     }
-    .clock-time { font-size: 18px; font-weight: bold; text-align: center; }
-    .clock-date { font-size: 11px; color: #94a3b8; text-align: center; margin-top: 2px; }
+    .clock-time { font-size: 17px; font-weight: bold; text-align: center; }
+    .clock-date { font-size: 10px; color: #94a3b8; text-align: center; margin-top: 2px; }
 
+    .dock-group { display: flex; flex-direction: column; align-items: center; }
     .dock-btn {
-      width: 50px; height: 50px; border-radius: 12px;
+      width: 46px; height: 46px; border-radius: 12px;
       background: #1f2737; border: 1px solid #232c3d;
       display: flex; align-items: center; justify-content: center;
-      font-size: 22px; color: #fff; text-decoration: none;
-      margin-top: 8px; cursor: pointer;
+      font-size: 19px; color: #fff; text-decoration: none;
+      margin-top: 6px; cursor: pointer;
     }
 
     /* Area Utama */
@@ -78,7 +90,7 @@
     }
 
     /* Telemetry Atas */
-    .telemetry-row { display: flex; height: 112px; margin-bottom: 10px; }
+    .telemetry-row { display: flex; height: 104px; margin-bottom: 10px; }
     .speed-card {
       width: 50%; margin-right: 10px;
       display: flex; flex-direction: column;
@@ -86,48 +98,57 @@
       background: #101622;
     }
     .speed-top { display: flex; align-items: center; }
-    .speed-val { font-size: 46px; font-weight: bold; color: #3b82f6; margin-right: 6px; line-height: 1; }
-    .speed-unit { font-size: 14px; color: #94a3b8; margin-top: 16px; }
+    .speed-val { font-size: 44px; font-weight: bold; color: #3b82f6; margin-right: 6px; line-height: 1; }
+    .speed-unit { font-size: 13px; color: #94a3b8; margin-top: 14px; }
     .speed-warn { color: #ef4444 !important; }
-    .fuel-range-badge { font-size: 12px; color: #10b981; margin-top: 6px; font-weight: bold; cursor: pointer; }
+    .fuel-range-badge { font-size: 11px; color: #10b981; margin-top: 4px; font-weight: bold; cursor: pointer; }
 
     .weather-card {
       width: 50%; display: flex; align-items: center;
       justify-content: space-between; padding: 0 14px;
     }
-    .weather-temp { font-size: 32px; font-weight: bold; }
+    .weather-temp { font-size: 30px; font-weight: bold; }
     .weather-desc { font-size: 12px; color: #94a3b8; }
-    .weather-icon { font-size: 34px; }
+    .weather-icon { font-size: 32px; }
 
-    /* Kotak Google Maps Embed + Titik Awal & Tujuan */
+    /* Kotak Google Maps Embed + Quick Destinations */
     .map-card { flex: 1; min-height: 240px; display: flex; flex-direction: column; background: #0f172a; }
     .route-search-bar {
       display: flex; flex-direction: column;
       padding: 8px;
       background: #141923; border-bottom: 1px solid #232c3d;
     }
+    .quick-dest-row {
+      display: flex; align-items: center; margin-bottom: 6px;
+    }
+    .q-btn {
+      flex: 1; background: #1f2737; color: #e2e8f0;
+      border: 1px solid #334155; border-radius: 7px;
+      padding: 5px 6px; font-size: 11px; font-weight: bold;
+      cursor: pointer; margin-right: 5px;
+    }
+    .q-btn:last-child { margin-right: 0; }
+    .q-edit-btn {
+      flex: 0 0 auto; padding: 5px 8px; background: #0d1118;
+    }
     .route-row { display: flex; align-items: center; }
     .route-row.top { margin-bottom: 6px; }
     .route-search-bar input {
       flex: 1; background: #0d1118; border: 1px solid #334155;
-      border-radius: 8px; padding: 8px 10px; color: #fff; font-size: 12px;
+      border-radius: 8px; padding: 7px 10px; color: #fff; font-size: 12px;
       margin-right: 6px;
     }
-    .route-search-bar button {
+    .route-search-bar button.go-btn {
       background: #3b82f6; color: #fff; border: none; border-radius: 8px;
-      padding: 8px 12px; font-size: 12px; font-weight: bold; cursor: pointer;
-      white-space: nowrap;
+      padding: 7px 12px; font-size: 12px; font-weight: bold; cursor: pointer;
     }
     .swap-btn {
-      background: #1f2737 !important;
-      border: 1px solid #334155 !important;
-      padding: 8px 10px !important;
+      background: #1f2737; color: #fff; border: 1px solid #334155;
+      border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: bold; cursor: pointer;
     }
     .clear-btn {
-      background: #ef4444 !important;
-      display: none;
-      margin-left: 4px;
-      padding: 8px 10px !important;
+      background: #ef4444; color: #fff; border: none; border-radius: 8px;
+      display: none; margin-left: 4px; padding: 7px 10px; font-size: 12px; font-weight: bold; cursor: pointer;
     }
 
     .gmap-wrap { flex: 1; position: relative; width: 100%; }
@@ -146,75 +167,95 @@
       margin-left: 6px; cursor: pointer;
     }
 
-    /* Panel Odometer & Ganti Oli (Kanan) */
+    /* Panel Kanan: Odometer, Ganti Oli & Pajak STNK */
     .odo-panel {
       flex: 1;
-      padding: 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       margin-bottom: 10px;
+      overflow-y: auto;
     }
     .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: bold;
       color: #94a3b8;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .odo-edit-btn {
+    .mini-edit-btn {
       background: #1f2737;
       border: 1px solid #334155;
       color: #cbd5e1;
-      font-size: 11px;
-      padding: 5px 10px;
-      border-radius: 8px;
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 6px;
       cursor: pointer;
+    }
+    .odo-grid {
+      display: flex;
+      margin-bottom: 8px;
     }
     .odo-box {
+      flex: 1;
       background: #0d1118;
       border: 1px solid #232c3d;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
+      border-radius: 12px;
+      padding: 10px;
       cursor: pointer;
     }
-    .odo-label { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
-    .odo-number { font-size: 32px; font-weight: bold; color: #f8fafc; margin-top: 4px; }
-    .odo-number span { font-size: 14px; font-weight: normal; color: #64748b; }
+    .odo-box:first-child { margin-right: 8px; }
+    .odo-label { font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.4px; }
+    .odo-number { font-size: 22px; font-weight: bold; color: #f8fafc; margin-top: 3px; }
+    .odo-number span { font-size: 11px; font-weight: normal; color: #64748b; }
+
     .oil-status-wrap {
       background: #0d1118;
       border: 1px solid #232c3d;
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
     }
     .oil-remain-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: bold;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .oil-bar-bg {
-      width: 100%;
-      height: 10px;
+    .oil-bar-bg { width: 100%; height: 8px; background: #1f2737; border-radius: 99px; overflow: hidden; }
+    .oil-bar-fill { height: 100%; width: 50%; background: #10b981; border-radius: 99px; }
+
+    /* Kartu Pajak Tahunan & STNK */
+    .tax-card {
+      background: #0d1118;
+      border: 1px solid #232c3d;
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .tax-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .tax-badge {
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 7px;
+      border-radius: 6px;
       background: #1f2737;
-      border-radius: 99px;
-      overflow: hidden;
+      color: #10b981;
     }
-    .oil-bar-fill {
-      height: 100%;
-      width: 50%;
-      background: #10b981;
-      border-radius: 99px;
-    }
-    .oil-hint { font-size: 11px; color: #64748b; margin-top: 8px; }
 
     /* Tombol Bawah Kanan */
-    .log-buttons { display: flex; height: 58px; padding: 8px; }
+    .log-buttons { display: flex; height: 54px; padding: 7px; }
     .action-btn { flex: 1; border: none; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; }
     .btn-fuel { background: #f59e0b; color: #090c12; margin-right: 8px; }
     .btn-service { background: #10b981; color: #090c12; }
@@ -242,12 +283,44 @@
     .form-row { margin-bottom: 10px; }
     label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
     input, select { width: 100%; background: #0d1118; border: 1px solid #334155; border-radius: 8px; padding: 10px; color: #fff; font-size: 14px; }
-    .submit-btn { width: 100%; background: #3b82f6; color: #fff; border: none; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 4px; }
-    .history-list { max-height: 120px; overflow-y: auto; margin-top: 10px; }
+    .submit-btn { width: 100%; background: #3b82f6; color: #fff; border: none; border-radius: 10px; padding: 11px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 4px; }
+
+    .stats-bar {
+      background: #0d1118;
+      border: 1px solid #232c3d;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .backup-row {
+      display: flex;
+      margin-top: 10px;
+    }
+    .backup-btn {
+      flex: 1;
+      background: #1f2737;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .backup-btn:first-child { margin-right: 8px; }
+
+    .history-list { max-height: 115px; overflow-y: auto; margin-top: 8px; }
     .history-item { background: #0d1118; border: 1px solid #232c3d; border-radius: 8px; padding: 8px; font-size: 12px; margin-bottom: 6px; display: flex; justify-content: space-between; }
   </style>
 </head>
 <body>
+
+  <!-- Lapisan Night Dimmer -->
+  <div id="night-dimmer"></div>
 
   <!-- Boot Screen MonoOs (Tap untuk skip) -->
   <div id="boot-screen" onclick="hideBootScreen()">
@@ -270,10 +343,12 @@
         <div class="clock-time" id="time">00:00</div>
         <div class="clock-date" id="date">...</div>
       </div>
-      <div>
+      <div class="dock-group">
         <a href="intent://music.youtube.com/#Intent;scheme=https;package=com.google.android.apps.youtube.music;end" class="dock-btn" title="YouTube Music">🎶</a>
         <button class="dock-btn" onclick="toggleMap()" title="Sembunyikan/Tampilkan Peta">🗺️</button>
         <button class="dock-btn" onclick="openRemModal()" title="Arrival Reminder">📍</button>
+        <button class="dock-btn" id="btn-voice" onclick="toggleVoice()" title="Suara Peringatan">🔊</button>
+        <button class="dock-btn" id="btn-night" onclick="toggleNightMode()" title="Mode Malam">🌙</button>
         <button class="dock-btn" onclick="toggleFullScreen()" title="Fullscreen">⛶</button>
       </div>
     </div>
@@ -298,16 +373,22 @@
           </div>
         </div>
 
-        <!-- Kotak Google Maps Embed + Titik Awal & Tujuan -->
+        <!-- Kotak Google Maps Embed + Quick Destinations -->
         <div class="card map-card">
           <div class="route-search-bar">
+            <div class="quick-dest-row">
+              <button class="q-btn" onclick="quickGo('home')">🏠 Rumah</button>
+              <button class="q-btn" onclick="quickGo('office')">🏢 Kantor</button>
+              <button class="q-btn" onclick="quickGo('spbu')">⛽ SPBU</button>
+              <button class="q-btn q-edit-btn" onclick="openQuickModal()" title="Atur Alamat Cepat">⚙️</button>
+            </div>
             <div class="route-row top">
               <input type="text" id="route-origin-input" placeholder="Titik awal (kosongkan = GPS saat ini)">
               <button class="swap-btn" onclick="swapRoute()" title="Tukar Titik Awal & Tujuan">⇅</button>
             </div>
             <div class="route-row">
               <input type="text" id="route-dest-input" placeholder="Tujuan (mis: Stasiun Cikarang)">
-              <button onclick="searchGoogleMaps()">Rute</button>
+              <button class="go-btn" onclick="searchGoogleMaps()">Rute</button>
               <button id="btn-clear-route" class="clear-btn" onclick="resetGoogleMaps()">✕</button>
             </div>
           </div>
@@ -323,35 +404,51 @@
         </div>
       </div>
 
-      <!-- Panel Kanan: Odometer & Pengingat Ganti Oli -->
+      <!-- Panel Kanan: Odometer, Ganti Oli & Pajak STNK -->
       <div class="right-col">
         <div class="card odo-panel">
           <div>
             <div class="panel-header">
               <span>🛢️ Odometer & Ganti Oli</span>
-              <button class="odo-edit-btn" onclick="openOdoModal()">Atur KM</button>
+              <button class="mini-edit-btn" onclick="openOdoModal()">Atur KM</button>
             </div>
 
-            <div class="odo-box" onclick="openOdoModal()">
-              <div class="odo-label">KM Saat Ini (Current)</div>
-              <div class="odo-number" id="odo-current-display">0 <span>km</span></div>
+            <div class="odo-grid">
+              <div class="odo-box" onclick="openOdoModal()">
+                <div class="odo-label">KM Saat Ini</div>
+                <div class="odo-number" id="odo-current-display">0 <span>km</span></div>
+              </div>
+              <div class="odo-box" onclick="openOdoModal()">
+                <div class="odo-label">Ganti Oli</div>
+                <div class="odo-number" id="odo-oil-display" style="color:#f59e0b;">5.000 <span>km</span></div>
+              </div>
             </div>
 
-            <div class="odo-box" onclick="openOdoModal()">
-              <div class="odo-label">Target Ganti Oli Berikutnya</div>
-              <div class="odo-number" id="odo-oil-display" style="color:#f59e0b;">5.000 <span>km</span></div>
+            <div class="oil-status-wrap">
+              <div class="oil-remain-row">
+                <span id="oil-status-label" style="color:#10b981;">Sisa menuju ganti oli</span>
+                <span id="oil-remain-km">5.000 km</span>
+              </div>
+              <div class="oil-bar-bg">
+                <div class="oil-bar-fill" id="oil-bar-fill"></div>
+              </div>
             </div>
           </div>
 
-          <div class="oil-status-wrap">
-            <div class="oil-remain-row">
-              <span id="oil-status-label" style="color:#10b981;">Sisa menuju ganti oli</span>
-              <span id="oil-remain-km">5.000 km</span>
+          <!-- Kartu Pajak Tahunan & STNK 5 Tahunan -->
+          <div class="tax-card" onclick="openTaxModal()">
+            <div class="panel-header" style="margin-bottom:4px;">
+              <span>📄 Pajak & STNK</span>
+              <span class="mini-edit-btn">Atur Tanggal</span>
             </div>
-            <div class="oil-bar-bg">
-              <div class="oil-bar-fill" id="oil-bar-fill"></div>
+            <div class="tax-row">
+              <span style="color:#cbd5e1;">Pajak Tahunan</span>
+              <span class="tax-badge" id="tax-annual-badge">Belum diatur</span>
             </div>
-            <div class="oil-hint">Tap kotak KM di atas untuk sinkronkan dengan spidometer mobil.</div>
+            <div class="tax-row">
+              <span style="color:#cbd5e1;">Ganti Plat (5 Thn)</span>
+              <span class="tax-badge" id="tax-stnk-badge">Belum diatur</span>
+            </div>
           </div>
         </div>
 
@@ -360,6 +457,44 @@
           <button class="action-btn btn-service" onclick="openLogModal('Servis')">🔧 Servis</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal Atur Alamat Cepat (Rumah & Kantor) -->
+  <div class="modal-backdrop" id="quick-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>⚙️ Atur Rute Cepat</span>
+        <button class="close-btn" onclick="closeQuickModal()">✕</button>
+      </div>
+      <div class="form-row">
+        <label>Alamat Rumah</label>
+        <input type="text" id="input-quick-home" placeholder="Contoh: Bukit Indah City Cikampek">
+      </div>
+      <div class="form-row">
+        <label>Alamat Kantor</label>
+        <input type="text" id="input-quick-office" placeholder="Contoh: PT Garuda Yamato Steel">
+      </div>
+      <button class="submit-btn" onclick="saveQuickDests()">Simpan Alamat Cepat</button>
+    </div>
+  </div>
+
+  <!-- Modal Atur Pajak & STNK -->
+  <div class="modal-backdrop" id="tax-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>📄 Atur Tanggal Pajak & STNK</span>
+        <button class="close-btn" onclick="closeTaxModal()">✕</button>
+      </div>
+      <div class="form-row">
+        <label>Jatuh Tempo Pajak Tahunan</label>
+        <input type="date" id="input-tax-annual">
+      </div>
+      <div class="form-row">
+        <label>Jatuh Tempo STNK / Ganti Plat (5 Tahunan)</label>
+        <input type="date" id="input-tax-stnk">
+      </div>
+      <button class="submit-btn" onclick="saveTaxDates()">Simpan Tanggal</button>
     </div>
   </div>
 
@@ -447,7 +582,7 @@
     </div>
   </div>
 
-  <!-- Modal Form Bensin / Servis -->
+  <!-- Modal Form Bensin / Servis + Statistik Bulan Ini + Backup JSON -->
   <div class="modal-backdrop" id="log-modal">
     <div class="modal">
       <div class="modal-header">
@@ -479,13 +614,25 @@
         <input type="text" id="log-note" placeholder="Pertamax / Ganti oli">
       </div>
       <button class="submit-btn" onclick="submitLog()">Simpan di Perangkat</button>
+
+      <div class="stats-bar">
+        <span style="color:#94a3b8;">Total Pengeluaran Bulan Ini</span>
+        <strong id="monthly-total" style="color:#f59e0b;">Rp 0</strong>
+      </div>
+
       <div class="history-list" id="history-list"></div>
+
+      <div class="backup-row">
+        <button class="backup-btn" onclick="exportBackup()">⬇️ Export Backup (.json)</button>
+        <button class="backup-btn" onclick="document.getElementById('import-file').click()">⬆️ Import Backup</button>
+        <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importBackup(event)">
+      </div>
     </div>
   </div>
 
   <script>
     // ==============================================
-    // PENYIMPANAN LOKAL (localStorage) — TANPA SERVER
+    // PENYIMPANAN LOKAL (localStorage)
     // ==============================================
     function readStore(key, fallback) {
       try {
@@ -509,7 +656,47 @@
     }
     setTimeout(hideBootScreen, 3800);
 
-    // 1. Jam Digital
+    // 1. Voice Alert (speechSynthesis)
+    var voiceEnabled = readStore('monoos_voice', true);
+    function renderVoiceBtn() {
+      document.getElementById('btn-voice').textContent = voiceEnabled ? '🔊' : '🔇';
+    }
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      writeStore('monoos_voice', voiceEnabled);
+      renderVoiceBtn();
+      if (voiceEnabled) speakAlert('Voice alert activated');
+    }
+    function speakAlert(text) {
+      if (!voiceEnabled) return;
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-US';
+          u.rate = 1.0;
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }
+
+    // 2. Mode Malam / Night Dimmer (otomatis aktif 18:00 - 05:30)
+    var nightMode = readStore('monoos_night', null);
+    function applyNightMode() {
+      var hr = new Date().getHours();
+      var autoNight = (hr >= 18 || hr < 6);
+      var isActive = (nightMode === null) ? autoNight : nightMode;
+      document.getElementById('night-dimmer').className = isActive ? 'active' : '';
+      document.getElementById('btn-night').textContent = isActive ? '☀️' : '🌙';
+    }
+    function toggleNightMode() {
+      var el = document.getElementById('night-dimmer');
+      nightMode = !(el.className === 'active');
+      writeStore('monoos_night', nightMode);
+      applyNightMode();
+    }
+
+    // 3. Jam Digital
     function pad2(n) { return n < 10 ? '0' + n : String(n); }
     function updateClock() {
       var now = new Date();
@@ -521,7 +708,7 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // 2. Fullscreen
+    // 4. Fullscreen
     function toggleFullScreen() {
       if (!document.fullscreenElement) {
         if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
@@ -530,16 +717,17 @@
       }
     }
 
-    // 3. Pengingat Istirahat Setiap 1 Jam
+    // 5. Pengingat Istirahat Setiap 1 Jam
     function showRestAlert() {
       document.getElementById('rest-alert-modal').className = 'modal-backdrop open';
+      speakAlert('Time to take a break. You have been driving for one hour.');
     }
     function dismissRestAlert() {
       document.getElementById('rest-alert-modal').className = 'modal-backdrop';
     }
     setInterval(showRestAlert, 60 * 60 * 1000);
 
-    // 4. Peringatan Kecepatan (> 100 km/j)
+    // 6. Peringatan Kecepatan (> 100 km/j)
     var lastSpeedAlertTime = 0;
     function checkSpeedLimit(speedKmh) {
       var speedEl = document.getElementById('speed');
@@ -550,6 +738,7 @@
           document.getElementById('speed-alert-val').textContent =
             'Current speed: ' + speedKmh + ' km/h. Please slow down safely.';
           document.getElementById('speed-alert-modal').className = 'modal-backdrop open';
+          speakAlert('Be careful! Mind your speed limit.');
           lastSpeedAlertTime = now;
         }
       } else {
@@ -560,7 +749,7 @@
       document.getElementById('speed-alert-modal').className = 'modal-backdrop';
     }
 
-    // 5. Rumus Haversine (Jarak dalam meter)
+    // 7. Rumus Haversine (Jarak dalam meter)
     function getDistanceMeters(lat1, lon1, lat2, lon2) {
       var R = 6371000;
       var dLat = (lat2 - lat1) * Math.PI / 180;
@@ -571,13 +760,45 @@
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    // 6. Google Maps Embed Controller (Titik Awal & Tujuan + Tukar Rute)
+    // 8. Google Maps Embed & Quick Destinations
     var currentLat = -6.48;
     var currentLng = 107.48;
     var mapVisible = true;
     var hasInitialCenter = false;
     var isSearchingRoute = false;
     var weatherLoaded = false;
+
+    var quickDests = readStore('monoos_quick_dests', {
+      home: 'Bukit Indah City Cikampek',
+      office: 'PT Garuda Yamato Steel'
+    });
+
+    function quickGo(type) {
+      var target = '';
+      if (type === 'home') target = quickDests.home;
+      else if (type === 'office') target = quickDests.office;
+      else if (type === 'spbu') target = 'SPBU Pertamina terdekat';
+
+      if (!target) { openQuickModal(); return; }
+      document.getElementById('route-origin-input').value = '';
+      document.getElementById('route-dest-input').value = target;
+      searchGoogleMaps();
+    }
+
+    function openQuickModal() {
+      document.getElementById('input-quick-home').value = quickDests.home || '';
+      document.getElementById('input-quick-office').value = quickDests.office || '';
+      document.getElementById('quick-modal').className = 'modal-backdrop open';
+    }
+    function closeQuickModal() {
+      document.getElementById('quick-modal').className = 'modal-backdrop';
+    }
+    function saveQuickDests() {
+      quickDests.home = document.getElementById('input-quick-home').value.trim();
+      quickDests.office = document.getElementById('input-quick-office').value.trim();
+      writeStore('monoos_quick_dests', quickDests);
+      closeQuickModal();
+    }
 
     function searchGoogleMaps() {
       var originInput = document.getElementById('route-origin-input').value.trim();
@@ -598,9 +819,7 @@
       var temp = originEl.value;
       originEl.value = destEl.value;
       destEl.value = temp;
-      if (destEl.value.trim()) {
-        searchGoogleMaps();
-      }
+      if (destEl.value.trim()) searchGoogleMaps();
     }
 
     function resetGoogleMaps() {
@@ -618,12 +837,9 @@
       document.getElementById('map-off-msg').style.display = mapVisible ? 'none' : 'block';
     }
 
-    // 7. Odometer & Ganti Oli (localStorage)
+    // 9. Odometer & Ganti Oli
     var odoState = readStore('monoos_odo', { currentKm: 0, nextOilKm: 5000 });
-
-    function formatKm(num) {
-      return Math.round(num).toLocaleString('id-ID');
-    }
+    function formatKm(num) { return Math.round(num).toLocaleString('id-ID'); }
 
     function renderOdoPanel() {
       var cur = Math.round(odoState.currentKm);
@@ -667,16 +883,11 @@
       document.getElementById('input-oil-km').value = Math.round(odoState.nextOilKm);
       document.getElementById('odo-modal').className = 'modal-backdrop open';
     }
-    function closeOdoModal() {
-      document.getElementById('odo-modal').className = 'modal-backdrop';
-    }
+    function closeOdoModal() { document.getElementById('odo-modal').className = 'modal-backdrop'; }
     function saveOdoSettings() {
       var curVal = parseFloat(document.getElementById('input-current-km').value);
       var oilVal = parseFloat(document.getElementById('input-oil-km').value);
-      if (isNaN(curVal) || isNaN(oilVal)) {
-        alert('Isi kedua angka KM dengan benar.');
-        return;
-      }
+      if (isNaN(curVal) || isNaN(oilVal)) { alert('Isi kedua angka KM dengan benar.'); return; }
       odoState.currentKm = Math.max(0, curVal);
       odoState.nextOilKm = Math.max(0, oilVal);
       writeStore('monoos_odo', odoState);
@@ -684,7 +895,53 @@
       closeOdoModal();
     }
 
-    // 8. Arrival Reminders (localStorage)
+    // 10. Pengingat Pajak Tahunan & STNK (5 Tahunan)
+    var taxState = readStore('monoos_tax', { annualDate: '', stnkDate: '' });
+
+    function updateTaxBadge(elId, dateStr) {
+      var el = document.getElementById(elId);
+      if (!dateStr) {
+        el.textContent = 'Belum diatur';
+        el.style.color = '#94a3b8';
+        return;
+      }
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      var due = new Date(dateStr + 'T00:00:00');
+      var diffDays = Math.round((due - today) / (1000 * 60 * 60 * 24));
+
+      if (diffDays < 0) {
+        el.textContent = 'Lewat ' + Math.abs(diffDays) + ' hari!';
+        el.style.color = '#ef4444';
+      } else if (diffDays <= 30) {
+        el.textContent = diffDays + ' hari lagi';
+        el.style.color = '#f59e0b';
+      } else {
+        el.textContent = diffDays + ' hari lagi';
+        el.style.color = '#10b981';
+      }
+    }
+
+    function renderTaxPanel() {
+      updateTaxBadge('tax-annual-badge', taxState.annualDate);
+      updateTaxBadge('tax-stnk-badge', taxState.stnkDate);
+    }
+
+    function openTaxModal() {
+      document.getElementById('input-tax-annual').value = taxState.annualDate || '';
+      document.getElementById('input-tax-stnk').value = taxState.stnkDate || '';
+      document.getElementById('tax-modal').className = 'modal-backdrop open';
+    }
+    function closeTaxModal() { document.getElementById('tax-modal').className = 'modal-backdrop'; }
+    function saveTaxDates() {
+      taxState.annualDate = document.getElementById('input-tax-annual').value;
+      taxState.stnkDate = document.getElementById('input-tax-stnk').value;
+      writeStore('monoos_tax', taxState);
+      renderTaxPanel();
+      closeTaxModal();
+    }
+
+    // 11. Arrival Reminders
     var activeReminders = readStore('monoos_reminders', []);
     var triggeredRemId = null;
 
@@ -707,9 +964,7 @@
       document.getElementById('rem-modal').className = 'modal-backdrop open';
       renderReminderList();
     }
-    function closeRemModal() {
-      document.getElementById('rem-modal').className = 'modal-backdrop';
-    }
+    function closeRemModal() { document.getElementById('rem-modal').className = 'modal-backdrop'; }
     function useCurrentGpsForRem() {
       document.getElementById('rem-lat').value = currentLat.toFixed(6);
       document.getElementById('rem-lng').value = currentLng.toFixed(6);
@@ -738,6 +993,7 @@
           triggeredRemId = r.id;
           document.getElementById('arrival-alert-msg').textContent = 'Reminder: ' + r.msg;
           document.getElementById('arrival-alert-modal').className = 'modal-backdrop open';
+          speakAlert('You have arrived. Reminder: ' + r.msg);
           break;
         }
       }
@@ -755,7 +1011,7 @@
       renderReminderList();
     }
 
-    // 9. Estimasi Sisa BBM (localStorage)
+    // 12. Estimasi Sisa BBM
     var fuelState = readStore('monoos_fuel', { remainingKm: 300, avgKmPerL: 11 });
     var lastTrackLat = null;
     var lastTrackLng = null;
@@ -784,11 +1040,9 @@
         var movedM = getDistanceMeters(lastTrackLat, lastTrackLng, lat, lng);
         if (movedM > 20 && movedM < 2000) {
           var movedKm = movedM / 1000;
-          // Kurangi estimasi BBM
           fuelState.remainingKm = Math.max(0, fuelState.remainingKm - movedKm);
           writeStore('monoos_fuel', fuelState);
           renderFuelBadge();
-          // Tambah KM Odometer Current
           odoState.currentKm += movedKm;
           writeStore('monoos_odo', odoState);
           renderOdoPanel();
@@ -810,16 +1064,14 @@
           document.getElementById('fuel-alert-msg').textContent =
             'Destination "' + r.msg + '" is ~' + Math.round(estRouteKm) + ' km away, but your est. fuel range is only ' + Math.round(fuelState.remainingKm) + ' km. Please refuel!';
           document.getElementById('fuel-alert-modal').className = 'modal-backdrop open';
+          speakAlert('Refuel recommended. Your fuel may not reach your destination.');
           break;
         }
       }
     }
+    function dismissFuelAlert() { document.getElementById('fuel-alert-modal').className = 'modal-backdrop'; }
 
-    function dismissFuelAlert() {
-      document.getElementById('fuel-alert-modal').className = 'modal-backdrop';
-    }
-
-    // 10. Pelacakan GPS Utama
+    // 13. Pelacakan GPS Utama
     if (navigator.geolocation) {
       navigator.geolocation.watchPosition(
         function(pos) {
@@ -856,7 +1108,7 @@
       );
     }
 
-    // 11. Cuaca Real-Time langsung dari Open-Meteo (ES5 XMLHttpRequest)
+    // 14. Cuaca Real-Time (Open-Meteo ES5)
     function requestWeather() {
       var xhr = new XMLHttpRequest();
       var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + currentLat + '&longitude=' + currentLng + '&current_weather=true';
@@ -885,7 +1137,7 @@
     }
     setInterval(requestWeather, 15 * 60 * 1000);
 
-    // 12. Modal Catatan Bensin & Servis (localStorage)
+    // 15. Modal Catatan Bensin & Servis + Statistik Bulan Ini + Backup JSON
     function openLogModal(type) {
       document.getElementById('log-type').value = type;
       document.getElementById('modal-title').textContent = type === 'Bensin' ? '⛽ Catat Bensin' : '🔧 Catat Servis';
@@ -894,12 +1146,23 @@
       document.getElementById('log-modal').className = 'modal-backdrop open';
       renderRecentLogs();
     }
-    function closeLogModal() {
-      document.getElementById('log-modal').className = 'modal-backdrop';
-    }
+    function closeLogModal() { document.getElementById('log-modal').className = 'modal-backdrop'; }
+
     function renderRecentLogs() {
       var logs = readStore('monoos_logs', []);
       var list = document.getElementById('history-list');
+
+      // Hitung total pengeluaran bulan berjalan
+      var now = new Date();
+      var prefix = now.getFullYear() + '-' + pad2(now.getMonth() + 1);
+      var monthTotal = 0;
+      for (var m = 0; m < logs.length; m++) {
+        if (String(logs[m].date).indexOf(prefix) === 0) {
+          monthTotal += Number(logs[m].cost) || 0;
+        }
+      }
+      document.getElementById('monthly-total').textContent = 'Rp ' + monthTotal.toLocaleString('id-ID');
+
       if (!logs.length) {
         list.innerHTML = '<div style="color:#94a3b8; font-size:12px;">Belum ada catatan.</div>';
         return;
@@ -914,6 +1177,7 @@
       }
       list.innerHTML = html;
     }
+
     function submitLog() {
       var cost = document.getElementById('log-cost').value;
       if (!cost) { alert('Isi total biaya terlebih dahulu.'); return; }
@@ -927,14 +1191,7 @@
       var dateStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate()) + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
 
       var logs = readStore('monoos_logs', []);
-      logs.push({
-        date: dateStr,
-        type: type,
-        odometer: odoVal,
-        cost: cost,
-        liters: liters,
-        note: noteVal
-      });
+      logs.push({ date: dateStr, type: type, odometer: odoVal, cost: cost, liters: liters, note: noteVal });
       writeStore('monoos_logs', logs);
 
       if (type === 'Bensin' && liters > 0) {
@@ -943,7 +1200,6 @@
         renderFuelBadge();
       }
 
-      // Sinkronkan KM Current jika angka odometer diisi lebih besar
       if (odoVal > odoState.currentKm) {
         odoState.currentKm = odoVal;
         writeStore('monoos_odo', odoState);
@@ -956,8 +1212,57 @@
       renderRecentLogs();
     }
 
+    function exportBackup() {
+      var backup = {
+        logs: readStore('monoos_logs', []),
+        odo: readStore('monoos_odo', { currentKm: 0, nextOilKm: 5000 }),
+        fuel: readStore('monoos_fuel', { remainingKm: 300, avgKmPerL: 11 }),
+        tax: readStore('monoos_tax', { annualDate: '', stnkDate: '' }),
+        reminders: readStore('monoos_reminders', []),
+        quickDests: readStore('monoos_quick_dests', { home: '', office: '' })
+      };
+      var blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'monoos-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      var file = event.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          var data = JSON.parse(e.target.result);
+          if (data.logs) writeStore('monoos_logs', data.logs);
+          if (data.odo) { odoState = data.odo; writeStore('monoos_odo', odoState); }
+          if (data.fuel) { fuelState = data.fuel; writeStore('monoos_fuel', fuelState); }
+          if (data.tax) { taxState = data.tax; writeStore('monoos_tax', taxState); }
+          if (data.reminders) { activeReminders = data.reminders; writeStore('monoos_reminders', activeReminders); }
+          if (data.quickDests) { quickDests = data.quickDests; writeStore('monoos_quick_dests', quickDests); }
+          renderOdoPanel();
+          renderTaxPanel();
+          renderFuelBadge();
+          renderReminderList();
+          renderRecentLogs();
+          alert('Backup berhasil dipulihkan!');
+        } catch (err) {
+          alert('File backup tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
     // Inisialisasi Awal
+    renderVoiceBtn();
+    applyNightMode();
     renderOdoPanel();
+    renderTaxPanel();
     renderFuelBadge();
     renderReminderList();
   </script>
