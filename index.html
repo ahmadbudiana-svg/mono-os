@@ -146,17 +146,72 @@
       margin-left: 6px; cursor: pointer;
     }
 
-    /* Panel Aplikasi Kanan */
-    .app-panel { flex: 1; padding: 10px; display: flex; flex-direction: column; margin-bottom: 10px; }
-    .panel-header { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
-    .app-list { flex: 1; overflow-y: auto; }
-    .app-tile {
-      display: inline-block; width: 47%; margin: 1.5%;
-      background: #1a2130; border: 1px solid #232c3d; border-radius: 14px;
-      padding: 14px 6px; text-align: center; text-decoration: none;
-      color: #f8fafc; font-size: 13px; font-weight: bold; vertical-align: top;
+    /* Panel Odometer & Ganti Oli (Kanan) */
+    .odo-panel {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 10px;
     }
-    .app-icon { display: block; font-size: 26px; margin-bottom: 6px; }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: bold;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+    .odo-edit-btn {
+      background: #1f2737;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .odo-box {
+      background: #0d1118;
+      border: 1px solid #232c3d;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .odo-label { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+    .odo-number { font-size: 32px; font-weight: bold; color: #f8fafc; margin-top: 4px; }
+    .odo-number span { font-size: 14px; font-weight: normal; color: #64748b; }
+    .oil-status-wrap {
+      background: #0d1118;
+      border: 1px solid #232c3d;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .oil-remain-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .oil-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #1f2737;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .oil-bar-fill {
+      height: 100%;
+      width: 50%;
+      background: #10b981;
+      border-radius: 99px;
+    }
+    .oil-hint { font-size: 11px; color: #64748b; margin-top: 8px; }
 
     /* Tombol Bawah Kanan */
     .log-buttons { display: flex; height: 58px; padding: 8px; }
@@ -268,12 +323,36 @@
         </div>
       </div>
 
+      <!-- Panel Kanan: Odometer & Pengingat Ganti Oli -->
       <div class="right-col">
-        <div class="card app-panel">
-          <div class="panel-header">
-            <span>Aplikasi Headunit</span>
+        <div class="card odo-panel">
+          <div>
+            <div class="panel-header">
+              <span>🛢️ Odometer & Ganti Oli</span>
+              <button class="odo-edit-btn" onclick="openOdoModal()">Atur KM</button>
+            </div>
+
+            <div class="odo-box" onclick="openOdoModal()">
+              <div class="odo-label">KM Saat Ini (Current)</div>
+              <div class="odo-number" id="odo-current-display">0 <span>km</span></div>
+            </div>
+
+            <div class="odo-box" onclick="openOdoModal()">
+              <div class="odo-label">Target Ganti Oli Berikutnya</div>
+              <div class="odo-number" id="odo-oil-display" style="color:#f59e0b;">5.000 <span>km</span></div>
+            </div>
           </div>
-          <div class="app-list" id="app-grid"></div>
+
+          <div class="oil-status-wrap">
+            <div class="oil-remain-row">
+              <span id="oil-status-label" style="color:#10b981;">Sisa menuju ganti oli</span>
+              <span id="oil-remain-km">5.000 km</span>
+            </div>
+            <div class="oil-bar-bg">
+              <div class="oil-bar-fill" id="oil-bar-fill"></div>
+            </div>
+            <div class="oil-hint">Tap kotak KM di atas untuk sinkronkan dengan spidometer mobil.</div>
+          </div>
         </div>
 
         <div class="card log-buttons">
@@ -281,6 +360,25 @@
           <button class="action-btn btn-service" onclick="openLogModal('Servis')">🔧 Servis</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal Atur Odometer & Ganti Oli -->
+  <div class="modal-backdrop" id="odo-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>🛢️ Atur KM & Ganti Oli</span>
+        <button class="close-btn" onclick="closeOdoModal()">✕</button>
+      </div>
+      <div class="form-row">
+        <label>KM Saat Ini (sesuai spidometer mobil)</label>
+        <input type="number" id="input-current-km" placeholder="Contoh: 125400">
+      </div>
+      <div class="form-row">
+        <label>Target KM Ganti Oli Berikutnya</label>
+        <input type="number" id="input-oil-km" placeholder="Contoh: 130000">
+      </div>
+      <button class="submit-btn" onclick="saveOdoSettings()">Simpan Data KM</button>
     </div>
   </div>
 
@@ -520,7 +618,73 @@
       document.getElementById('map-off-msg').style.display = mapVisible ? 'none' : 'block';
     }
 
-    // 7. Arrival Reminders (localStorage)
+    // 7. Odometer & Ganti Oli (localStorage)
+    var odoState = readStore('monoos_odo', { currentKm: 0, nextOilKm: 5000 });
+
+    function formatKm(num) {
+      return Math.round(num).toLocaleString('id-ID');
+    }
+
+    function renderOdoPanel() {
+      var cur = Math.round(odoState.currentKm);
+      var target = Math.round(odoState.nextOilKm);
+      var remain = target - cur;
+
+      document.getElementById('odo-current-display').innerHTML = formatKm(cur) + ' <span>km</span>';
+      document.getElementById('odo-oil-display').innerHTML = formatKm(target) + ' <span>km</span>';
+
+      var statusLabel = document.getElementById('oil-status-label');
+      var remainEl = document.getElementById('oil-remain-km');
+      var fill = document.getElementById('oil-bar-fill');
+
+      var pct = Math.min(100, Math.max(0, (remain / 5000) * 100));
+      fill.style.width = pct + '%';
+
+      if (remain <= 0) {
+        statusLabel.textContent = 'Waktunya ganti oli!';
+        statusLabel.style.color = '#ef4444';
+        remainEl.textContent = 'Lewat ' + formatKm(Math.abs(remain)) + ' km';
+        remainEl.style.color = '#ef4444';
+        fill.style.background = '#ef4444';
+        fill.style.width = '100%';
+      } else if (remain <= 1000) {
+        statusLabel.textContent = 'Segera ganti oli';
+        statusLabel.style.color = '#f59e0b';
+        remainEl.textContent = formatKm(remain) + ' km lagi';
+        remainEl.style.color = '#f59e0b';
+        fill.style.background = '#f59e0b';
+      } else {
+        statusLabel.textContent = 'Sisa menuju ganti oli';
+        statusLabel.style.color = '#10b981';
+        remainEl.textContent = formatKm(remain) + ' km lagi';
+        remainEl.style.color = '#f8fafc';
+        fill.style.background = '#10b981';
+      }
+    }
+
+    function openOdoModal() {
+      document.getElementById('input-current-km').value = Math.round(odoState.currentKm);
+      document.getElementById('input-oil-km').value = Math.round(odoState.nextOilKm);
+      document.getElementById('odo-modal').className = 'modal-backdrop open';
+    }
+    function closeOdoModal() {
+      document.getElementById('odo-modal').className = 'modal-backdrop';
+    }
+    function saveOdoSettings() {
+      var curVal = parseFloat(document.getElementById('input-current-km').value);
+      var oilVal = parseFloat(document.getElementById('input-oil-km').value);
+      if (isNaN(curVal) || isNaN(oilVal)) {
+        alert('Isi kedua angka KM dengan benar.');
+        return;
+      }
+      odoState.currentKm = Math.max(0, curVal);
+      odoState.nextOilKm = Math.max(0, oilVal);
+      writeStore('monoos_odo', odoState);
+      renderOdoPanel();
+      closeOdoModal();
+    }
+
+    // 8. Arrival Reminders (localStorage)
     var activeReminders = readStore('monoos_reminders', []);
     var triggeredRemId = null;
 
@@ -591,10 +755,10 @@
       renderReminderList();
     }
 
-    // 8. Estimasi Sisa BBM (localStorage)
+    // 9. Estimasi Sisa BBM (localStorage)
     var fuelState = readStore('monoos_fuel', { remainingKm: 300, avgKmPerL: 11 });
-    var lastFuelTrackLat = null;
-    var lastFuelTrackLng = null;
+    var lastTrackLat = null;
+    var lastTrackLng = null;
     var lastFuelAlertTime = 0;
 
     function renderFuelBadge() {
@@ -615,17 +779,23 @@
       }
     }
 
-    function updateFuelByGps(lat, lng) {
-      if (lastFuelTrackLat !== null && lastFuelTrackLng !== null) {
-        var movedM = getDistanceMeters(lastFuelTrackLat, lastFuelTrackLng, lat, lng);
+    function updateDistanceByGps(lat, lng) {
+      if (lastTrackLat !== null && lastTrackLng !== null) {
+        var movedM = getDistanceMeters(lastTrackLat, lastTrackLng, lat, lng);
         if (movedM > 20 && movedM < 2000) {
-          fuelState.remainingKm = Math.max(0, fuelState.remainingKm - (movedM / 1000));
+          var movedKm = movedM / 1000;
+          // Kurangi estimasi BBM
+          fuelState.remainingKm = Math.max(0, fuelState.remainingKm - movedKm);
           writeStore('monoos_fuel', fuelState);
           renderFuelBadge();
+          // Tambah KM Odometer Current
+          odoState.currentKm += movedKm;
+          writeStore('monoos_odo', odoState);
+          renderOdoPanel();
         }
       }
-      lastFuelTrackLat = lat;
-      lastFuelTrackLng = lng;
+      lastTrackLat = lat;
+      lastTrackLng = lng;
       checkFuelForDestination(lat, lng);
     }
 
@@ -649,7 +819,7 @@
       document.getElementById('fuel-alert-modal').className = 'modal-backdrop';
     }
 
-    // 9. Pelacakan GPS Utama
+    // 10. Pelacakan GPS Utama
     if (navigator.geolocation) {
       navigator.geolocation.watchPosition(
         function(pos) {
@@ -662,7 +832,7 @@
 
           checkSpeedLimit(speedKmh);
           checkArrivalReminders(currentLat, currentLng);
-          updateFuelByGps(currentLat, currentLng);
+          updateDistanceByGps(currentLat, currentLng);
 
           if (!hasInitialCenter && !isSearchingRoute) {
             hasInitialCenter = true;
@@ -686,7 +856,7 @@
       );
     }
 
-    // 10. Cuaca Real-Time langsung dari Open-Meteo (ES5 XMLHttpRequest)
+    // 11. Cuaca Real-Time langsung dari Open-Meteo (ES5 XMLHttpRequest)
     function requestWeather() {
       var xhr = new XMLHttpRequest();
       var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + currentLat + '&longitude=' + currentLng + '&current_weather=true';
@@ -715,31 +885,12 @@
     }
     setInterval(requestWeather, 15 * 60 * 1000);
 
-    // 11. Daftar Aplikasi Headunit
-    var DEFAULT_APPS = [
-      { name: 'YT Music', icon: '🎶', link: 'intent://music.youtube.com/#Intent;scheme=https;package=com.google.android.apps.youtube.music;end' },
-      { name: 'G-Maps', icon: '🗺️', link: 'intent://maps.google.com/#Intent;scheme=https;package=com.google.android.apps.maps;end' },
-      { name: 'YouTube', icon: '▶️', link: 'intent://www.youtube.com/#Intent;scheme=https;package=com.google.android.youtube;end' },
-      { name: 'Waze', icon: '🚗', link: 'intent://#Intent;package=com.waze;end' },
-      { name: 'Setelan', icon: '⚙️', link: 'intent://#Intent;action=android.settings.SETTINGS;end' }
-    ];
-
-    function renderApps() {
-      var html = '';
-      for (var i = 0; i < DEFAULT_APPS.length; i++) {
-        var app = DEFAULT_APPS[i];
-        html += '<a href="' + app.link + '" class="app-tile">';
-        html += '<span class="app-icon">' + app.icon + '</span>';
-        html += '<span>' + app.name + '</span></a>';
-      }
-      document.getElementById('app-grid').innerHTML = html;
-    }
-
     // 12. Modal Catatan Bensin & Servis (localStorage)
     function openLogModal(type) {
       document.getElementById('log-type').value = type;
       document.getElementById('modal-title').textContent = type === 'Bensin' ? '⛽ Catat Bensin' : '🔧 Catat Servis';
       document.getElementById('log-note').value = type === 'Bensin' ? 'Pertamax' : '';
+      document.getElementById('log-odo').value = Math.round(odoState.currentKm);
       document.getElementById('log-modal').className = 'modal-backdrop open';
       renderRecentLogs();
     }
@@ -769,6 +920,8 @@
 
       var litersInput = document.getElementById('log-liters');
       var liters = parseFloat(litersInput.value) || 0;
+      var odoVal = parseFloat(document.getElementById('log-odo').value) || 0;
+      var noteVal = document.getElementById('log-note').value || '';
       var type = document.getElementById('log-type').value;
       var now = new Date();
       var dateStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate()) + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
@@ -777,10 +930,10 @@
       logs.push({
         date: dateStr,
         type: type,
-        odometer: document.getElementById('log-odo').value || 0,
+        odometer: odoVal,
         cost: cost,
         liters: liters,
-        note: document.getElementById('log-note').value || ''
+        note: noteVal
       });
       writeStore('monoos_logs', logs);
 
@@ -790,6 +943,13 @@
         renderFuelBadge();
       }
 
+      // Sinkronkan KM Current jika angka odometer diisi lebih besar
+      if (odoVal > odoState.currentKm) {
+        odoState.currentKm = odoVal;
+        writeStore('monoos_odo', odoState);
+        renderOdoPanel();
+      }
+
       document.getElementById('log-odo').value = '';
       document.getElementById('log-cost').value = '';
       litersInput.value = '';
@@ -797,7 +957,7 @@
     }
 
     // Inisialisasi Awal
-    renderApps();
+    renderOdoPanel();
     renderFuelBadge();
     renderReminderList();
   </script>
