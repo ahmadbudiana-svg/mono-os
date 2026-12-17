@@ -67,6 +67,11 @@
       align-items: center; justify-content: space-between;
       padding: 12px 4px; margin-right: 10px;
     }
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
     .clock-time { font-size: 17px; font-weight: bold; text-align: center; }
     .clock-date { font-size: 10px; color: #94a3b8; text-align: center; margin-top: 2px; }
 
@@ -77,6 +82,12 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 19px; color: #fff; text-decoration: none;
       margin-top: 6px; cursor: pointer;
+    }
+    .dock-btn.fullscreen-top {
+      margin-top: 0;
+      margin-bottom: 8px;
+      background: #3b82f6;
+      border-color: #3b82f6;
     }
 
     /* Area Utama */
@@ -337,9 +348,10 @@
   </div>
 
   <div class="wrapper">
-    <!-- Sidebar Kiri -->
+    <!-- Sidebar Kiri (Fullscreen di Paling Atas) -->
     <div class="sidebar">
-      <div>
+      <div class="sidebar-top">
+        <button class="dock-btn fullscreen-top" onclick="toggleFullScreen()" title="Fullscreen">⛶</button>
         <div class="clock-time" id="time">00:00</div>
         <div class="clock-date" id="date">...</div>
       </div>
@@ -349,7 +361,6 @@
         <button class="dock-btn" onclick="openRemModal()" title="Arrival Reminder">📍</button>
         <button class="dock-btn" id="btn-voice" onclick="toggleVoice()" title="Suara Peringatan">🔊</button>
         <button class="dock-btn" id="btn-night" onclick="toggleNightMode()" title="Mode Malam">🌙</button>
-        <button class="dock-btn" onclick="toggleFullScreen()" title="Fullscreen">⛶</button>
       </div>
     </div>
 
