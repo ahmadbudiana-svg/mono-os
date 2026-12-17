@@ -29,42 +29,16 @@
       justify-content: center;
       transition: opacity 0.6s ease;
     }
-    #boot-screen.hide {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .boot-gears {
-      position: relative;
-      width: 170px;
-      height: 150px;
-      margin-bottom: 14px;
-    }
+    #boot-screen.hide { opacity: 0; pointer-events: none; }
+    .boot-gears { position: relative; width: 170px; height: 150px; margin-bottom: 14px; }
     .gear { position: absolute; fill: #ffffff; }
-    .gear-1 {
-      width: 88px; height: 88px;
-      top: 0; right: 12px;
-      animation: spinCW 3s linear infinite;
-    }
-    .gear-2 {
-      width: 78px; height: 78px;
-      bottom: 4px; left: 14px;
-      animation: spinCCW 3s linear infinite;
-    }
+    .gear-1 { width: 88px; height: 88px; top: 0; right: 12px; animation: spinCW 3s linear infinite; }
+    .gear-2 { width: 78px; height: 78px; bottom: 4px; left: 14px; animation: spinCCW 3s linear infinite; }
     .boot-title {
-      font-family: Arial, sans-serif;
-      font-size: 38px;
-      font-weight: 400;
-      letter-spacing: 1px;
-      color: #ffffff;
-      opacity: 0;
-      animation: fadeInText 0.8s ease 0.9s forwards;
+      font-size: 38px; font-weight: 400; letter-spacing: 1px; color: #ffffff;
+      opacity: 0; animation: fadeInText 0.8s ease 0.9s forwards;
     }
-    .boot-skip {
-      position: absolute;
-      bottom: 18px;
-      font-size: 11px;
-      color: #64748b;
-    }
+    .boot-skip { position: absolute; bottom: 18px; font-size: 11px; color: #64748b; }
     @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
     @keyframes fadeInText { from { opacity: 0; } to { opacity: 1; } }
@@ -78,21 +52,16 @@
       background: #141923;
       border: 1px solid #232c3d;
       border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 4px;
-      margin-right: 10px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between;
+      padding: 14px 4px; margin-right: 10px;
     }
     .clock-time { font-size: 18px; font-weight: bold; text-align: center; }
     .clock-date { font-size: 11px; color: #94a3b8; text-align: center; margin-top: 2px; }
 
     .dock-btn {
-      width: 50px; height: 50px;
-      border-radius: 12px;
-      background: #1f2737;
-      border: 1px solid #232c3d;
+      width: 50px; height: 50px; border-radius: 12px;
+      background: #1f2737; border: 1px solid #232c3d;
       display: flex; align-items: center; justify-content: center;
       font-size: 22px; color: #fff; text-decoration: none;
       margin-top: 8px; cursor: pointer;
@@ -104,11 +73,8 @@
     .right-col { width: 42%; display: flex; flex-direction: column; }
 
     .card {
-      background: #141923;
-      border: 1px solid #232c3d;
-      border-radius: 16px;
-      position: relative;
-      overflow: hidden;
+      background: #141923; border: 1px solid #232c3d;
+      border-radius: 16px; position: relative; overflow: hidden;
     }
 
     /* Telemetry Atas */
@@ -123,55 +89,44 @@
     .speed-val { font-size: 46px; font-weight: bold; color: #3b82f6; margin-right: 6px; line-height: 1; }
     .speed-unit { font-size: 14px; color: #94a3b8; margin-top: 16px; }
     .speed-warn { color: #ef4444 !important; }
-    .fuel-range-badge { font-size: 12px; color: #10b981; margin-top: 6px; font-weight: bold; }
+    .fuel-range-badge { font-size: 12px; color: #10b981; margin-top: 6px; font-weight: bold; cursor: pointer; }
 
     .weather-card {
-      width: 50%;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 14px;
+      width: 50%; display: flex; align-items: center;
+      justify-content: space-between; padding: 0 14px;
     }
     .weather-temp { font-size: 32px; font-weight: bold; }
     .weather-desc { font-size: 12px; color: #94a3b8; }
     .weather-icon { font-size: 34px; }
 
     /* Kotak Google Maps Embed */
-    .map-card {
-      flex: 1; min-height: 220px;
-      display: flex; flex-direction: column;
-      background: #0f172a;
-    }
+    .map-card { flex: 1; min-height: 220px; display: flex; flex-direction: column; background: #0f172a; }
     .route-search-bar {
       display: flex; padding: 8px;
-      background: #141923;
-      border-bottom: 1px solid #232c3d;
+      background: #141923; border-bottom: 1px solid #232c3d;
     }
     .route-search-bar input {
-      flex: 1; background: #0d1118;
-      border: 1px solid #334155; border-radius: 8px;
-      padding: 8px 10px; color: #fff; font-size: 12px;
-      margin-right: 6px;
+      flex: 1; background: #0d1118; border: 1px solid #334155;
+      border-radius: 8px; padding: 8px 10px; color: #fff; font-size: 12px; margin-right: 6px;
     }
     .route-search-bar button {
-      background: #3b82f6; color: #fff;
-      border: none; border-radius: 8px;
-      padding: 0 12px; font-size: 12px; font-weight: bold;
-      cursor: pointer;
+      background: #3b82f6; color: #fff; border: none; border-radius: 8px;
+      padding: 0 12px; font-size: 12px; font-weight: bold; cursor: pointer;
     }
     .gmap-wrap { flex: 1; position: relative; width: 100%; }
     #gmap-frame { width: 100%; height: 100%; border: 0; display: block; }
     .map-off-msg { color: #94a3b8; font-size: 14px; text-align: center; padding: 20px; display: none; }
     .gps-badge {
       position: absolute; top: 8px; left: 8px; z-index: 10;
-      background: rgba(20, 25, 35, 0.92);
-      border: 1px solid #334155; padding: 4px 8px;
-      border-radius: 8px; font-size: 11px; color: #cbd5e1;
+      background: rgba(20, 25, 35, 0.92); border: 1px solid #334155;
+      padding: 4px 8px; border-radius: 8px; font-size: 11px; color: #cbd5e1;
     }
     .map-overlay { position: absolute; bottom: 8px; right: 8px; z-index: 10; }
     .pill-btn {
       background: rgba(20, 25, 35, 0.92); color: #fff;
-      border: 1px solid #334155; padding: 7px 11px;
-      border-radius: 8px; font-size: 12px; font-weight: bold;
-      text-decoration: none; margin-left: 6px; cursor: pointer;
+      border: 1px solid #334155; padding: 7px 11px; border-radius: 8px;
+      font-size: 12px; font-weight: bold; text-decoration: none;
+      margin-left: 6px; cursor: pointer;
     }
 
     /* Panel Aplikasi Kanan */
@@ -228,4 +183,585 @@
       <svg class="gear gear-1" viewBox="0 0 24 24">
         <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.31.6.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/>
       </svg>
-      <svg class="gear gear
+      <svg class="gear gear-2" viewBox="0 0 24 24">
+        <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.31.6.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/>
+      </svg>
+    </div>
+    <div class="boot-title">MonoOs</div>
+    <div class="boot-skip">Tap to skip</div>
+  </div>
+
+  <div class="wrapper">
+    <!-- Sidebar Kiri -->
+    <div class="sidebar">
+      <div>
+        <div class="clock-time" id="time">00:00</div>
+        <div class="clock-date" id="date">...</div>
+      </div>
+      <div>
+        <a href="intent://music.youtube.com/#Intent;scheme=https;package=com.google.android.apps.youtube.music;end" class="dock-btn" title="YouTube Music">🎶</a>
+        <button class="dock-btn" onclick="toggleMap()" title="Sembunyikan/Tampilkan Peta">🗺️</button>
+        <button class="dock-btn" onclick="openRemModal()" title="Arrival Reminder">📍</button>
+        <button class="dock-btn" onclick="toggleFullScreen()" title="Fullscreen">⛶</button>
+      </div>
+    </div>
+
+    <!-- Area Utama -->
+    <div class="main-area">
+      <div class="left-col">
+        <div class="telemetry-row">
+          <div class="card speed-card">
+            <div class="speed-top">
+              <span class="speed-val" id="speed">0</span>
+              <span class="speed-unit">km/j</span>
+            </div>
+            <div class="fuel-range-badge" id="fuel-range-badge" onclick="editFuelRange()" title="Tap untuk atur sisa km">⛽ Est. Range: 300 km</div>
+          </div>
+          <div class="card weather-card">
+            <div>
+              <div class="weather-temp" id="weather-temp">--°</div>
+              <div class="weather-desc" id="weather-desc">Memuat...</div>
+            </div>
+            <div class="weather-icon" id="weather-icon">☁️</div>
+          </div>
+        </div>
+
+        <!-- Kotak Google Maps Embed -->
+        <div class="card map-card">
+          <div class="route-search-bar">
+            <input type="text" id="route-dest-input" placeholder="Cari tujuan di Google Maps...">
+            <button onclick="searchGoogleMaps()">Rute</button>
+            <button id="btn-clear-route" style="background:#ef4444; display:none; margin-left:4px;" onclick="resetGoogleMaps()">✕</button>
+          </div>
+          <div class="gmap-wrap" id="gmap-wrap">
+            <div class="gps-badge" id="gps-badge">GPS: Mencari...</div>
+            <iframe id="gmap-frame" loading="lazy" allowfullscreen src="https://www.google.com/maps?q=-6.48,107.48&z=14&output=embed"></iframe>
+            <div class="map-overlay">
+              <button class="pill-btn" onclick="resetGoogleMaps()">↻ Fokus</button>
+              <a href="intent://maps.google.com/#Intent;scheme=https;package=com.google.android.apps.maps;end" class="pill-btn" style="background:#3b82f6; border-color:#3b82f6;">Buka App</a>
+            </div>
+          </div>
+          <div class="map-off-msg" id="map-off-msg">Peta disembunyikan (Mode Hemat RAM)<br>Tekan ikon peta di kiri untuk membuka.</div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="card app-panel">
+          <div class="panel-header">
+            <span>Aplikasi Headunit</span>
+          </div>
+          <div class="app-list" id="app-grid"></div>
+        </div>
+
+        <div class="card log-buttons">
+          <button class="action-btn btn-fuel" onclick="openLogModal('Bensin')">⛽ Bensin</button>
+          <button class="action-btn btn-service" onclick="openLogModal('Servis')">🔧 Servis</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up Peringatan Kecepatan (> 100 km/j) -->
+  <div class="modal-backdrop" id="speed-alert-modal" style="z-index: 3000;">
+    <div class="modal alert-modal">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-title">be carefull! mind your speed limit</div>
+      <div class="alert-msg" id="speed-alert-val">You are driving over 100 km/h. Please slow down safely.</div>
+      <button class="submit-btn" style="background:#ef4444;" onclick="dismissSpeedAlert()">OK, Got It</button>
+    </div>
+  </div>
+
+  <!-- Pop-up Pengingat Istirahat (Tiap 1 Jam) -->
+  <div class="modal-backdrop" id="rest-alert-modal" style="z-index: 3000;">
+    <div class="modal alert-modal rest">
+      <div class="alert-icon">☕</div>
+      <div class="alert-title">Time to Take a Break!</div>
+      <div class="alert-msg">You have been driving for 1 hour. Please pull over and rest if you feel tired.</div>
+      <button class="submit-btn" style="background:#f59e0b; color:#090c12;" onclick="dismissRestAlert()">OK, I'll Rest Soon</button>
+    </div>
+  </div>
+
+  <!-- Pop-up Peringatan Bensin Tidak Cukup -->
+  <div class="modal-backdrop" id="fuel-alert-modal" style="z-index: 3100;">
+    <div class="modal alert-modal">
+      <div class="alert-icon">⛽</div>
+      <div class="alert-title">Refuel Recommended!</div>
+      <div class="alert-msg" id="fuel-alert-msg">Your remaining fuel may not reach your destination.</div>
+      <button class="submit-btn" style="background:#ef4444;" onclick="dismissFuelAlert()">OK, I'll Refuel</button>
+      <a href="intent://maps.google.com/maps?q=SPBU+Pertamina#Intent;scheme=https;package=com.google.android.apps.maps;end" class="submit-btn" style="display:block; text-align:center; text-decoration:none; background:#f59e0b; color:#090c12; margin-top:8px;">Find Nearest Gas Station</a>
+    </div>
+  </div>
+
+  <!-- Pop-up Saat Tiba di Tujuan -->
+  <div class="modal-backdrop" id="arrival-alert-modal" style="z-index: 3000;">
+    <div class="modal alert-modal rest">
+      <div class="alert-icon">📍</div>
+      <div class="alert-title">You Have Arrived!</div>
+      <div class="alert-msg" id="arrival-alert-msg">Reminder...</div>
+      <button class="submit-btn" style="background:#10b981; color:#090c12;" onclick="dismissArrivalAlert()">Mark as Done</button>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Location Reminder -->
+  <div class="modal-backdrop" id="rem-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>📍 Arrival Reminder</span>
+        <button class="close-btn" onclick="closeRemModal()">✕</button>
+      </div>
+      <div class="form-row">
+        <label>Remind me to (When I arrive):</label>
+        <input type="text" id="rem-msg" placeholder="e.g. Check trunk / Buy coffee">
+      </div>
+      <div class="form-row">
+        <label>Destination Coordinates</label>
+        <div style="display:flex; gap:6px;">
+          <input type="number" step="any" id="rem-lat" placeholder="Lat">
+          <input type="number" step="any" id="rem-lng" placeholder="Lng">
+        </div>
+        <button class="pill-btn" style="margin:6px 0 0 0; width:100%;" onclick="useCurrentGpsForRem()">🎯 Use Current Car Location</button>
+      </div>
+      <button class="submit-btn" onclick="submitReminder()">Save Reminder</button>
+      <div class="history-list" id="rem-list"></div>
+    </div>
+  </div>
+
+  <!-- Modal Form Bensin / Servis -->
+  <div class="modal-backdrop" id="log-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="modal-title">Catat Pengeluaran</span>
+        <button class="close-btn" onclick="closeLogModal()">✕</button>
+      </div>
+      <div class="form-row">
+        <label>Jenis</label>
+        <select id="log-type">
+          <option value="Bensin">Isi Bensin</option>
+          <option value="Servis">Servis / Perawatan</option>
+          <option value="Tol/Parkir">Tol / Parkir</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Odometer (km)</label>
+        <input type="number" id="log-odo" placeholder="Contoh: 125400">
+      </div>
+      <div class="form-row">
+        <label>Total Biaya (Rp)</label>
+        <input type="number" id="log-cost" placeholder="Contoh: 300000">
+      </div>
+      <div class="form-row">
+        <label>Fuel Added (Liters) — updates range</label>
+        <input type="number" step="any" id="log-liters" placeholder="e.g. 25 (optional)">
+      </div>
+      <div class="form-row">
+        <label>Catatan</label>
+        <input type="text" id="log-note" placeholder="Pertamax / Ganti oli">
+      </div>
+      <button class="submit-btn" onclick="submitLog()">Simpan di Perangkat</button>
+      <div class="history-list" id="history-list"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==============================================
+    // PENYIMPANAN LOKAL (localStorage) — TANPA SERVER
+    // ==============================================
+    function readStore(key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function writeStore(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    // Boot Screen Controller
+    var bootHidden = false;
+    function hideBootScreen() {
+      if (bootHidden) return;
+      bootHidden = true;
+      var bs = document.getElementById('boot-screen');
+      if (!bs) return;
+      bs.className = 'hide';
+      setTimeout(function() { bs.style.display = 'none'; }, 650);
+    }
+    setTimeout(hideBootScreen, 3800);
+
+    // 1. Jam Digital
+    function pad2(n) { return n < 10 ? '0' + n : String(n); }
+    function updateClock() {
+      var now = new Date();
+      document.getElementById('time').textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+      var days = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+      var months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      document.getElementById('date').textContent = days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()];
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 2. Fullscreen
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    // 3. Pengingat Istirahat Setiap 1 Jam
+    function showRestAlert() {
+      document.getElementById('rest-alert-modal').className = 'modal-backdrop open';
+    }
+    function dismissRestAlert() {
+      document.getElementById('rest-alert-modal').className = 'modal-backdrop';
+    }
+    setInterval(showRestAlert, 60 * 60 * 1000);
+
+    // 4. Peringatan Kecepatan (> 100 km/j)
+    var lastSpeedAlertTime = 0;
+    function checkSpeedLimit(speedKmh) {
+      var speedEl = document.getElementById('speed');
+      if (speedKmh > 100) {
+        speedEl.className = 'speed-val speed-warn';
+        var now = new Date().getTime();
+        if (now - lastSpeedAlertTime > 30000) {
+          document.getElementById('speed-alert-val').textContent =
+            'Current speed: ' + speedKmh + ' km/h. Please slow down safely.';
+          document.getElementById('speed-alert-modal').className = 'modal-backdrop open';
+          lastSpeedAlertTime = now;
+        }
+      } else {
+        speedEl.className = 'speed-val';
+      }
+    }
+    function dismissSpeedAlert() {
+      document.getElementById('speed-alert-modal').className = 'modal-backdrop';
+    }
+
+    // 5. Rumus Haversine (Jarak dalam meter)
+    function getDistanceMeters(lat1, lon1, lat2, lon2) {
+      var R = 6371000;
+      var dLat = (lat2 - lat1) * Math.PI / 180;
+      var dLon = (lon2 - lon1) * Math.PI / 180;
+      var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    // 6. Google Maps Embed Controller
+    var currentLat = -6.48;
+    var currentLng = 107.48;
+    var mapVisible = true;
+    var hasInitialCenter = false;
+    var isSearchingRoute = false;
+    var weatherLoaded = false;
+
+    function searchGoogleMaps() {
+      var dest = document.getElementById('route-dest-input').value;
+      if (!dest) return;
+      isSearchingRoute = true;
+      var url = 'https://www.google.com/maps?saddr=' + currentLat + ',' + currentLng +
+                '&daddr=' + encodeURIComponent(dest) + '&output=embed';
+      document.getElementById('gmap-frame').src = url;
+      document.getElementById('btn-clear-route').style.display = 'inline-block';
+    }
+
+    function resetGoogleMaps() {
+      isSearchingRoute = false;
+      document.getElementById('route-dest-input').value = '';
+      document.getElementById('btn-clear-route').style.display = 'none';
+      document.getElementById('gmap-frame').src =
+        'https://www.google.com/maps?q=' + currentLat + ',' + currentLng + '&z=15&output=embed';
+    }
+
+    function toggleMap() {
+      mapVisible = !mapVisible;
+      document.getElementById('gmap-wrap').style.display = mapVisible ? 'block' : 'none';
+      document.getElementById('map-off-msg').style.display = mapVisible ? 'none' : 'block';
+    }
+
+    // 7. Arrival Reminders (localStorage)
+    var activeReminders = readStore('monoos_reminders', []);
+    var triggeredRemId = null;
+
+    function renderReminderList() {
+      var el = document.getElementById('rem-list');
+      if (!el) return;
+      if (!activeReminders.length) {
+        el.innerHTML = '<div style="color:#94a3b8; font-size:12px;">No active reminders.</div>';
+        return;
+      }
+      var html = '';
+      for (var i = 0; i < activeReminders.length; i++) {
+        var r = activeReminders[i];
+        html += '<div class="history-item"><div><strong>' + r.msg + '</strong><br><span style="color:#94a3b8;font-size:11px;">Radius ' + r.radius + 'm</span></div></div>';
+      }
+      el.innerHTML = html;
+    }
+
+    function openRemModal() {
+      document.getElementById('rem-modal').className = 'modal-backdrop open';
+      renderReminderList();
+    }
+    function closeRemModal() {
+      document.getElementById('rem-modal').className = 'modal-backdrop';
+    }
+    function useCurrentGpsForRem() {
+      document.getElementById('rem-lat').value = currentLat.toFixed(6);
+      document.getElementById('rem-lng').value = currentLng.toFixed(6);
+    }
+
+    function submitReminder() {
+      var msg = document.getElementById('rem-msg').value;
+      var lat = parseFloat(document.getElementById('rem-lat').value);
+      var lng = parseFloat(document.getElementById('rem-lng').value);
+      if (!msg || isNaN(lat) || isNaN(lng)) {
+        alert('Please fill in message and destination coordinates.');
+        return;
+      }
+      activeReminders.push({ id: 'REM-' + new Date().getTime(), msg: msg, lat: lat, lng: lng, radius: 200 });
+      writeStore('monoos_reminders', activeReminders);
+      document.getElementById('rem-msg').value = '';
+      renderReminderList();
+      closeRemModal();
+    }
+
+    function checkArrivalReminders(lat, lng) {
+      if (triggeredRemId !== null) return;
+      for (var i = 0; i < activeReminders.length; i++) {
+        var r = activeReminders[i];
+        if (getDistanceMeters(lat, lng, r.lat, r.lng) <= r.radius) {
+          triggeredRemId = r.id;
+          document.getElementById('arrival-alert-msg').textContent = 'Reminder: ' + r.msg;
+          document.getElementById('arrival-alert-modal').className = 'modal-backdrop open';
+          break;
+        }
+      }
+    }
+
+    function dismissArrivalAlert() {
+      document.getElementById('arrival-alert-modal').className = 'modal-backdrop';
+      var next = [];
+      for (var i = 0; i < activeReminders.length; i++) {
+        if (activeReminders[i].id !== triggeredRemId) next.push(activeReminders[i]);
+      }
+      activeReminders = next;
+      writeStore('monoos_reminders', activeReminders);
+      triggeredRemId = null;
+      renderReminderList();
+    }
+
+    // 8. Estimasi Sisa BBM (localStorage)
+    var fuelState = readStore('monoos_fuel', { remainingKm: 300, avgKmPerL: 11 });
+    var lastFuelTrackLat = null;
+    var lastFuelTrackLng = null;
+    var lastFuelAlertTime = 0;
+
+    function renderFuelBadge() {
+      var el = document.getElementById('fuel-range-badge');
+      if (!el) return;
+      el.textContent = '⛽ Est. Range: ' + Math.round(fuelState.remainingKm) + ' km';
+      if (fuelState.remainingKm <= 50) el.style.color = '#ef4444';
+      else if (fuelState.remainingKm <= 100) el.style.color = '#f59e0b';
+      else el.style.color = '#10b981';
+    }
+
+    function editFuelRange() {
+      var val = prompt('Masukkan perkiraan sisa jarak bensin saat ini (km):', Math.round(fuelState.remainingKm));
+      if (val !== null && !isNaN(parseFloat(val))) {
+        fuelState.remainingKm = Math.max(0, parseFloat(val));
+        writeStore('monoos_fuel', fuelState);
+        renderFuelBadge();
+      }
+    }
+
+    function updateFuelByGps(lat, lng) {
+      if (lastFuelTrackLat !== null && lastFuelTrackLng !== null) {
+        var movedM = getDistanceMeters(lastFuelTrackLat, lastFuelTrackLng, lat, lng);
+        if (movedM > 20 && movedM < 2000) {
+          fuelState.remainingKm = Math.max(0, fuelState.remainingKm - (movedM / 1000));
+          writeStore('monoos_fuel', fuelState);
+          renderFuelBadge();
+        }
+      }
+      lastFuelTrackLat = lat;
+      lastFuelTrackLng = lng;
+      checkFuelForDestination(lat, lng);
+    }
+
+    function checkFuelForDestination(lat, lng) {
+      var now = new Date().getTime();
+      if (now - lastFuelAlertTime < 5 * 60 * 1000 || !activeReminders.length) return;
+      for (var i = 0; i < activeReminders.length; i++) {
+        var r = activeReminders[i];
+        var estRouteKm = (getDistanceMeters(lat, lng, r.lat, r.lng) / 1000) * 1.25;
+        if (estRouteKm > 1 && fuelState.remainingKm < (estRouteKm + 10)) {
+          lastFuelAlertTime = now;
+          document.getElementById('fuel-alert-msg').textContent =
+            'Destination "' + r.msg + '" is ~' + Math.round(estRouteKm) + ' km away, but your est. fuel range is only ' + Math.round(fuelState.remainingKm) + ' km. Please refuel!';
+          document.getElementById('fuel-alert-modal').className = 'modal-backdrop open';
+          break;
+        }
+      }
+    }
+
+    function dismissFuelAlert() {
+      document.getElementById('fuel-alert-modal').className = 'modal-backdrop';
+    }
+
+    // 9. Pelacakan GPS Utama
+    if (navigator.geolocation) {
+      navigator.geolocation.watchPosition(
+        function(pos) {
+          currentLat = pos.coords.latitude;
+          currentLng = pos.coords.longitude;
+          var speedKmh = pos.coords.speed ? Math.round(pos.coords.speed * 3.6) : 0;
+
+          document.getElementById('speed').textContent = speedKmh;
+          document.getElementById('gps-badge').textContent = 'GPS Aktif (±' + Math.round(pos.coords.accuracy) + 'm)';
+
+          checkSpeedLimit(speedKmh);
+          checkArrivalReminders(currentLat, currentLng);
+          updateFuelByGps(currentLat, currentLng);
+
+          if (!hasInitialCenter && !isSearchingRoute) {
+            hasInitialCenter = true;
+            document.getElementById('gmap-frame').src =
+              'https://www.google.com/maps?q=' + currentLat + ',' + currentLng + '&z=15&output=embed';
+          }
+
+          if (!weatherLoaded) {
+            requestWeather();
+            weatherLoaded = true;
+          }
+        },
+        function() {
+          document.getElementById('gps-badge').textContent = 'GPS lemah / belum diizinkan';
+          if (!weatherLoaded) {
+            requestWeather();
+            weatherLoaded = true;
+          }
+        },
+        { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 }
+      );
+    }
+
+    // 10. Cuaca Real-Time langsung dari Open-Meteo (ES5 XMLHttpRequest)
+    function requestWeather() {
+      var xhr = new XMLHttpRequest();
+      var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + currentLat + '&longitude=' + currentLng + '&current_weather=true';
+      xhr.open('GET', url, true);
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            try {
+              var cw = JSON.parse(xhr.responseText).current_weather;
+              document.getElementById('weather-temp').textContent = Math.round(cw.temperature) + '°C';
+              var code = cw.weathercode;
+              var desc = 'Berawan', icon = '⛅';
+              if (code === 0) { desc = 'Cerah'; icon = '☀️'; }
+              else if (code <= 48 && code > 3) { desc = 'Berkabut'; icon = '🌫️'; }
+              else if (code <= 67 && code > 48) { desc = 'Hujan'; icon = '🌧️'; }
+              else if (code > 67) { desc = 'Hujan Deras'; icon = '⛈️'; }
+              document.getElementById('weather-desc').textContent = desc;
+              document.getElementById('weather-icon').textContent = icon;
+            } catch (e) {}
+          } else {
+            document.getElementById('weather-desc').textContent = 'Offline';
+          }
+        }
+      };
+      xhr.send();
+    }
+    setInterval(requestWeather, 15 * 60 * 1000);
+
+    // 11. Daftar Aplikasi Headunit (Langsung dari kode — bisa diedit kapan saja)
+    var DEFAULT_APPS = [
+      { name: 'YT Music', icon: '🎶', link: 'intent://music.youtube.com/#Intent;scheme=https;package=com.google.android.apps.youtube.music;end' },
+      { name: 'G-Maps', icon: '🗺️', link: 'intent://maps.google.com/#Intent;scheme=https;package=com.google.android.apps.maps;end' },
+      { name: 'YouTube', icon: '▶️', link: 'intent://www.youtube.com/#Intent;scheme=https;package=com.google.android.youtube;end' },
+      { name: 'Waze', icon: '🚗', link: 'intent://#Intent;package=com.waze;end' },
+      { name: 'Setelan', icon: '⚙️', link: 'intent://#Intent;action=android.settings.SETTINGS;end' }
+    ];
+
+    function renderApps() {
+      var html = '';
+      for (var i = 0; i < DEFAULT_APPS.length; i++) {
+        var app = DEFAULT_APPS[i];
+        html += '<a href="' + app.link + '" class="app-tile">';
+        html += '<span class="app-icon">' + app.icon + '</span>';
+        html += '<span>' + app.name + '</span></a>';
+      }
+      document.getElementById('app-grid').innerHTML = html;
+    }
+
+    // 12. Modal Catatan Bensin & Servis (localStorage)
+    function openLogModal(type) {
+      document.getElementById('log-type').value = type;
+      document.getElementById('modal-title').textContent = type === 'Bensin' ? '⛽ Catat Bensin' : '🔧 Catat Servis';
+      document.getElementById('log-note').value = type === 'Bensin' ? 'Pertamax' : '';
+      document.getElementById('log-modal').className = 'modal-backdrop open';
+      renderRecentLogs();
+    }
+    function closeLogModal() {
+      document.getElementById('log-modal').className = 'modal-backdrop';
+    }
+    function renderRecentLogs() {
+      var logs = readStore('monoos_logs', []);
+      var list = document.getElementById('history-list');
+      if (!logs.length) {
+        list.innerHTML = '<div style="color:#94a3b8; font-size:12px;">Belum ada catatan.</div>';
+        return;
+      }
+      var html = '';
+      for (var i = logs.length - 1; i >= 0 && i >= logs.length - 5; i--) {
+        var l = logs[i];
+        html += '<div class="history-item">';
+        html += '<div><strong>' + l.type + '</strong> • ' + l.odometer + ' km<br><span style="color:#94a3b8; font-size:11px;">' + l.date + ' — ' + l.note + '</span></div>';
+        html += '<div style="color:#f59e0b; font-weight:bold;">Rp ' + Number(l.cost).toLocaleString('id-ID') + '</div>';
+        html += '</div>';
+      }
+      list.innerHTML = html;
+    }
+    function submitLog() {
+      var cost = document.getElementById('log-cost').value;
+      if (!cost) { alert('Isi total biaya terlebih dahulu.'); return; }
+
+      var litersInput = document.getElementById('log-liters');
+      var liters = parseFloat(litersInput.value) || 0;
+      var type = document.getElementById('log-type').value;
+      var now = new Date();
+      var dateStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate()) + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+
+      var logs = readStore('monoos_logs', []);
+      logs.push({
+        date: dateStr,
+        type: type,
+        odometer: document.getElementById('log-odo').value || 0,
+        cost: cost,
+        liters: liters,
+        note: document.getElementById('log-note').value || ''
+      });
+      writeStore('monoos_logs', logs);
+
+      if (type === 'Bensin' && liters > 0) {
+        fuelState.remainingKm += (liters * fuelState.avgKmPerL);
+        writeStore('monoos_fuel', fuelState);
+        renderFuelBadge();
+      }
+
+      document.getElementById('log-odo').value = '';
+      document.getElementById('log-cost').value = '';
+      litersInput.value = '';
+      renderRecentLogs();
+    }
+
+    // Inisialisasi Awal
+    renderApps();
+    renderFuelBadge();
+    renderReminderList();
+  </script>
+</body>
+</html>
